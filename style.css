@@ -1,0 +1,151 @@
+:root{
+  --bg1:#0a0f1a; --bg2:#09131e;
+  --glass:rgba(255,255,255,.08);
+  --ink:#e9f2ff; --white:#fff;
+  --p1:#21e3b6; --p2:#7b61ff;
+  --btnShadow:0 16px 28px rgba(0,0,0,.55), inset 0 3px 0 rgba(255,255,255,.15);
+  --btnGlow:0 0 28px rgba(123,97,255,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; color:var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  background:radial-gradient(900px 520px at 80% 120%, #012b2b 0, transparent 60%),
+             radial-gradient(900px 520px at -20% -20%, #1a0d3d 0, transparent 60%),
+             linear-gradient(180deg,var(--bg1),var(--bg2));
+}
+
+/* emoji snowfall */
+.emoji-bg{position:fixed; inset:0; pointer-events:none; opacity:.12; filter:saturate(1.2) blur(.2px)}
+.emoji-bg span{
+  position:absolute; font-size:42px;
+  animation: float 22s linear infinite;
+}
+.emoji-bg span:nth-child(odd){animation-duration:26s}
+@keyframes float{
+  from{transform:translateY(110vh) rotate(0deg)}
+  to{transform:translateY(-10vh) rotate(360deg)}
+}
+.emoji-bg span:nth-child(1){left:6%} .emoji-bg span:nth-child(2){left:14%}
+.emoji-bg span:nth-child(3){left:22%} .emoji-bg span:nth-child(4){left:30%}
+.emoji-bg span:nth-child(5){left:38%} .emoji-bg span:nth-child(6){left:46%}
+.emoji-bg span:nth-child(7){left:54%} .emoji-bg span:nth-child(8){left:62%}
+.emoji-bg span:nth-child(9){left:70%} .emoji-bg span:nth-child(10){left:78%}
+.emoji-bg span:nth-child(11){left:86%} .emoji-bg span:nth-child(12){left:94%}
+.emoji-bg span:nth-child(13){left:18%} .emoji-bg span:nth-child(14){left:58%}
+.emoji-bg span:nth-child(15){left:82%} .emoji-bg span:nth-child(16){left:4%}
+.emoji-bg span:nth-child(17){left:48%} .emoji-bg span:nth-child(18){left:74%}
+
+/* hide emoji bg in B&W */
+body.bw-on .emoji-bg{display:none}
+
+.topbar{
+  display:flex; justify-content:space-between; align-items:center;
+  gap:10px; padding:12px 16px; position:sticky; top:0; z-index:10;
+  background:rgba(8,12,22,.55); backdrop-filter: blur(8px);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.brand{display:flex; gap:10px; font-weight:900; letter-spacing:.5px}
+.icon{font-size:20px}
+.actions{display:flex; gap:10px}
+
+/* while B&W on questions — прячем все мелкие кнопки кроме самого BW */
+body.bw-on.bw-qs .topbar .actions .pill{display:none}
+body.bw-on.bw-qs #bwBtn{display:inline-block}
+body.bw-on.bw-qs .toolbar button,
+body.bw-on.bw-qs .nav-btn,
+body.bw-on.bw-qs .primary.big{visibility:hidden}
+
+.pill{
+  border-radius:999px; padding:10px 16px; border:1px solid rgba(255,255,255,.12);
+  background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  color:var(--ink); cursor:pointer; box-shadow:var(--btnShadow);
+}
+.pill.primary{
+  border:0; color:#07131b;
+  background:linear-gradient(135deg,var(--p2),var(--p1));
+}
+
+.screen{display:none; max-width:1180px; margin:22px auto; padding:0 16px}
+.screen.visible{display:block}
+.title{font-size:54px; text-align:center; margin:14px 0 8px; text-shadow:var(--btnGlow)}
+.subtitle{text-align:center; opacity:.85; margin:0 0 18px}
+
+.level-wrap{display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1050px; margin:0 auto}
+.level-card{
+  display:grid; place-items:center; gap:10px; padding:26px; border-radius:22px; cursor:pointer;
+  background:linear-gradient(135deg,#6b47ff,#18e0c0);
+  box-shadow:var(--btnShadow); transition:transform .15s ease;
+}
+.level-card:active{transform:scale(.98)}
+.level-card .emoji{font-size:84px; filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+.level-title{font-size:28px; font-weight:900}
+
+.toolbar{display:flex; align-items:center; gap:12px; margin:10px 0}
+.crumb{opacity:.85}
+
+.card-layout{
+  display:grid; grid-template-columns:minmax(260px,520px) 1fr; gap:24px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:18px;
+  box-shadow:0 12px 28px rgba(0,0,0,.5)
+}
+.img-frame{
+  position:relative; background:#fff; border-radius:18px; height:520px;
+  display:flex; align-items:center; justify-content:center; overflow:hidden;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+}
+.img-frame.small{height:380px}
+.img-frame img{width:100%; height:100%; object-fit:contain; background:#fff; display:block}
+.word-big{
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-size:42px; font-weight:900; color:#000; background:#fff; opacity:0; transition:opacity .18s ease;
+}
+.word-big.show{opacity:1}
+.ghost-btn{position:absolute; inset:0; border:0; background:transparent; cursor:pointer}
+
+.card-controls{display:flex; flex-direction:column; justify-content:center; gap:16px}
+.big{font-size:22px; margin:0}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.row.end{justify-content:flex-end}
+
+.nav-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:12px 18px; border-radius:14px; cursor:pointer; color:#07131b; font-weight:800;
+  background:linear-gradient(135deg,#ffe57a,#ffc857); border:0; box-shadow:var(--btnShadow);
+}
+.nav-btn span{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.primary.big{
+  padding:14px 22px; border-radius:16px; font-weight:900; color:#07131b; border:0;
+  background:linear-gradient(135deg,var(--p2),var(--p1));
+  box-shadow:var(--btnShadow);
+}
+
+.q-layout{
+  display:grid; grid-template-columns:minmax(260px,480px) 1fr; gap:24px;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:18px;
+  box-shadow:0 12px 28px rgba(0,0,0,.5)
+}
+.qs-panel{background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:16px}
+.panel-title{margin:4px 0 8px}
+.q-list{margin:8px 0 0 18px}
+.q-list li{margin:8px 0; line-height:1.6}
+
+/* B&W overlay */
+.bw{position:fixed; inset:0; background:#fff; color:#000; z-index:50; display:none; padding:24px}
+.bw.hidden{display:none}
+.bw-inner{display:grid; grid-template-columns:1fr 1fr; gap:22px; width:min(1200px,96vw); margin:0 auto}
+.bw-card{background:#fff; border:2px solid #000; border-radius:16px; padding:16px}
+.bw .img-frame{box-shadow:none; border:2px solid #000}
+.name-only{font-weight:900; font-size:36px; text-align:center; padding:18px}
+.qs-only{display:none}
+
+dialog.glass{border:0; border-radius:16px; padding:16px 18px; color:var(--ink);
+  background:rgba(20,26,40,.92); box-shadow:0 16px 40px rgba(0,0,0,.55); width:min(680px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+
+@media (max-width:900px){
+  .card-layout,.q-layout{grid-template-columns:1fr}
+  .img-frame{height:420px}.img-frame.small{height:320px}
+  .bw-inner{grid-template-columns:1fr}
+}

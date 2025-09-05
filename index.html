@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Halloween flashcards</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Halloween Flashcards</title>
+  <link rel="preconnect" href="https://assets.codepen.io">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- floating emoji background -->
+  <div class="emoji-bg" aria-hidden="true">
+    <span>🎃</span><span>🕸️</span><span>🦇</span><span>🧛‍♂️</span><span>👻</span><span>🧙‍♀️</span>
+    <span>🧟</span><span>🕯️</span><span>🪄</span><span>🧹</span><span>☠️</span><span>🌕</span>
+    <span>🏚️</span><span>🕷️</span><span>🧪</span><span>🧙</span><span>🧌</span><span>🦉</span>
+  </div>
+
+  <header class="topbar">
+    <div class="brand"><span class="icon">🎃</span><span>Halloween Cards</span></div>
+    <div class="actions">
+      <button id="bwBtn" class="pill">Black & White</button>
+      <button id="guideBtn" class="pill">Teacher Guide</button>
+      <a class="pill primary" id="menuBtn" href="PUT_MAIN_MENU_URL_HERE"></a>
+    </div>
+  </header>
+
+  <!-- LEVEL -->
+  <section id="levelScreen" class="screen visible">
+    <h1 class="title">FLASHCARDS</h1>
+    <p class="subtitle">Tap a level to begin.</p>
+
+    <div class="level-wrap">
+      <button class="level-card" data-level="kids">
+        <div class="emoji">🧒</div>
+        <div class="level-title">Elementary</div>
+      </button>
+      <button class="level-card" data-level="teens">
+        <div class="emoji">🧛‍♂️</div>
+        <div class="level-title">Teens</div>
+      </button>
+    </div>
+  </section>
+
+  <!-- CARD -->
+  <section id="cardScreen" class="screen">
+    <div class="toolbar">
+      <button id="backToLevel" class="pill">&lt; Back</button>
+      <div class="crumb"><span id="levelLabel">Elementary</span> • <span id="cardIndex">1</span>/<span id="cardTotal">30</span></div>
+    </div>
+
+    <div class="card-layout">
+      <div class="img-frame" id="cardFrame">
+        <img id="cardImg" alt=""/>
+        <div id="wordBig" class="word-big" aria-hidden="true"></div>
+        <button id="flipBtn" class="ghost-btn" aria-label="Flip"></button>
+      </div>
+
+      <div class="card-controls">
+        <h2 class="big">Tap the card to reveal the word.</h2>
+        <div class="row">
+          <button id="prevBtn" class="nav-btn"><span>🎃</span> Prev</button>
+          <button id="showQsBtn" class="primary big">Show Questions</button>
+          <button id="nextBtn" class="nav-btn">Next <span>🕸️</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="qScreen" class="screen">
+    <div class="toolbar">
+      <button id="backToCard" class="pill">&lt; Back to card</button>
+      <div class="crumb"><span id="levelLabel2">Elementary</span> • <span id="cardIndex2">1</span>/<span id="cardTotal2">30</span></div>
+    </div>
+
+    <div class="q-layout">
+      <div class="img-frame small">
+        <img id="qImg" alt=""/>
+      </div>
+      <div class="qs-panel">
+        <h3 class="panel-title">Answer these questions</h3>
+        <ol id="qList" class="q-list"></ol>
+        <div class="row end">
+          <button id="prevBtnQ" class="nav-btn"><span>🎃</span> Prev</button>
+          <button id="nextBtnQ" class="nav-btn">Next <span>🕸️</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- B&W OVERLAY -->
+  <section id="bwOverlay" class="bw hidden" aria-hidden="true">
+    <div class="bw-inner">
+      <!-- left: image -->
+      <div class="bw-card">
+        <div class="img-frame bw-mode">
+          <img id="bwImg" alt=""/>
+        </div>
+      </div>
+      <!-- right: either WORD (card view) or QUESTIONS (qs view) -->
+      <div class="bw-card">
+        <div class="name-only" id="bwWord"></div>
+        <div class="qs-only">
+          <h3 class="panel-title">Answer these questions</h3>
+          <ol id="bwQList" class="q-list"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <dialog id="guide" class="glass">
+    <h3>Teacher guide — Flashcards</h3>
+    <ol>
+      <li>Show a card. Students guess the word.</li>
+      <li>Tap the card to flip (image ⇄ word).</li>
+      <li>Press <em>Show Questions</em> and discuss 3–4 prompts.</li>
+      <li>Keep it quick: short answers, follow‑ups, lots of turns.</li>
+      <li>Use Black & White for a clean, print‑like board view.</li>
+    </ol>
+    <div class="row end"><button id="closeGuide" class="pill primary">Close</button></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
